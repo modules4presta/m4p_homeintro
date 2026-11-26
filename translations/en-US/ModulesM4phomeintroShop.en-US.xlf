@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="module" source-language="en-US" target-language="en-US" datatype="plaintext">
+    <body>
+      <trans-unit id="138bbb01bd950bf7017ceae157d41e34">
+        <source>Become a customer</source>
+        <target>Become a customer</target>
+      </trans-unit>
+      <trans-unit id="bffe9a3c9a7e00ba00a11749e022d911">
+        <source>Log in</source>
+        <target>Log in</target>
+      </trans-unit>
+      <trans-unit id="be5d5d37542d75f93a87094459f76678">
+        <source>and</source>
+        <target>and</target>
+      </trans-unit>
+      <trans-unit id="770d850345e31be0c33bd14f0e6f7275">
+        <source>and %count% more</source>
+        <target>and %count% more</target>
+      </trans-unit>
+      <trans-unit id="e7112635bb32990bbcd88ac63ed913ce">
+        <source>are out of the offer</source>
+        <target>are out of the offer</target>
+      </trans-unit>
+      <trans-unit id="7fb123c3e8fa002cdc5ab2137e953699">
+        <source>is out of the offer</source>
+        <target>is out of the offer</target>
+      </trans-unit>
+      <trans-unit id="a70b29e3555235940ad6bd1cf216f9a2">
+        <source>Since order %reference% the prices have changed:</source>
+        <target>Since order %reference% the prices have changed:</target>
+      </trans-unit>
+      <trans-unit id="667652bb326f902bfaceca6dd9ee2328">
+        <source>Since order %reference% the price has changed:</source>
+        <target>Since order %reference% the price has changed:</target>
+      </trans-unit>
+      <trans-unit id="3cb1735e7fc14ee61771dbc63a75bc49">
+        <source>, while</source>
+        <target>, while</target>
+      </trans-unit>
+      <trans-unit id="842516438492abe17fd88a3dfea72222">
+        <source>Since order %reference%</source>
+        <target>Since order %reference%</target>
+      </trans-unit>
+      <trans-unit id="eb441a325d1d79a8e065f7c0edb3c1d1">
+        <source>Substitutes:</source>
+        <target>Substitutes:</target>
+      </trans-unit>
+      <trans-unit id="7a26c9a1334e8faba8d5de0b9437716d">
+        <source>Substitute:</source>
+        <target>Substitute:</target>
+      </trans-unit>
+      <trans-unit id="5c1e46c7bf74e65d9b5274dc767d8524">
+        <source>Quick order</source>
+        <target>Quick order</target>
+      </trans-unit>
+      <trans-unit id="1c76cbfe21c6f44c1d1e59d54f3e4420">
+        <source>Company</source>
+        <target>Company</target>
+      </trans-unit>
+      <trans-unit id="065ab3a28ca4f16f55f103adc7d0226f">
+        <source>Delivery</source>
+        <target>Delivery</target>
+      </trans-unit>
+      <trans-unit id="3996258f83ba5e201fad248b5d51c971">
+        <source>Time to order</source>
+        <target>Time to order</target>
+      </trans-unit>
+      <trans-unit id="49bf8e867f39e30ec621796d443db7d2">
+        <source>%hours% h %minutes% min</source>
+        <target>%hours% h %minutes% min</target>
+      </trans-unit>
+      <trans-unit id="b673199b55f96cdf567bd78fd760da44">
+        <source>%minutes% min</source>
+        <target>%minutes% min</target>
+      </trans-unit>
+      <trans-unit id="d957e2652355299cb367c4b7e07d9141">
+        <source>Last order</source>
+        <target>Last order</target>
+      </trans-unit>
+      <trans-unit id="2d63b0b77ee367232015affdefaccd85">
+        <source>Adding to the cart…</source>
+        <target>Adding to the cart…</target>
+      </trans-unit>
+      <trans-unit id="acba5c4f3accb1e89a0b523875ba44ef">
+        <source>Products added to the cart.</source>
+        <target>Products added to the cart.</target>
+      </trans-unit>
+      <trans-unit id="5fc68829f80306910180bee58dc1dabb">
+        <source>Not added:</source>
+        <target>Not added:</target>
+      </trans-unit>
+      <trans-unit id="5e136fae06a2284367755df5ebb89a80">
+        <source>Go to the cart</source>
+        <target>Go to the cart</target>
+      </trans-unit>
+      <trans-unit id="cc62b7695c7d6dfef2815c59ffea2b56">
+        <source>As last time</source>
+        <target>As last time</target>
+      </trans-unit>
+      <trans-unit id="6f8522e0610541f1ef215a22ffa66ff6">
+        <source>Monday</source>
+        <target>Monday</target>
+      </trans-unit>
+      <trans-unit id="5792315f09a5d54fb7e3d066672b507f">
+        <source>Tuesday</source>
+        <target>Tuesday</target>
+      </trans-unit>
+      <trans-unit id="796c163589f295373e171842f37265d5">
+        <source>Wednesday</source>
+        <target>Wednesday</target>
+      </trans-unit>
+      <trans-unit id="78ae6f0cd191d25147e252dc54768238">
+        <source>Thursday</source>
+        <target>Thursday</target>
+      </trans-unit>
+      <trans-unit id="c33b138a163847cdb6caeeb7c9a126b4">
+        <source>Friday</source>
+        <target>Friday</target>
+      </trans-unit>
+      <trans-unit id="8b7051187b9191cdcdae6ed5a10e5adc">
+        <source>Saturday</source>
+        <target>Saturday</target>
+      </trans-unit>
+      <trans-unit id="9d1a0949c39e66a0cd65240bc0ac9177">
+        <source>Sunday</source>
+        <target>Sunday</target>
+      </trans-unit>
+      <trans-unit id="14668fe8f5e1fe366d9654279f71dcf9">
+        <source>Account manager: %name%</source>
+        <target>Account manager: %name%</target>
+      </trans-unit>
+      <trans-unit id="978df10097c11c0001166b370e530e46">
+        <source>Add available to the cart</source>
+        <target>Add available to the cart</target>
+      </trans-unit>
+      <trans-unit id="b97e6fedd1b522f3c5610bbc61624502">
+        <source>All products of the order (%count%)</source>
+        <target>All products of the order (%count%)</target>
+      </trans-unit>
+      <trans-unit id="6429df26b27ac148d2b139f7301607c3">
+        <source>Go to the catalogue</source>
+        <target>Go to the catalogue</target>
+      </trans-unit>
+      <trans-unit id="4e44298897ed12cdc10e5302fa781688">
+        <source>Good morning</source>
+        <target>Good morning</target>
+      </trans-unit>
+      <trans-unit id="37ccb2e36a1e509d3f23be435066c6db">
+        <source>Most customers start from a category or from the search with the product reference.</source>
+        <target>Most customers start from a category or from the search with the product reference.</target>
+      </trans-unit>
+      <trans-unit id="a4678864b9606c59bf88b946f2bd7992">
+        <source>No orders yet</source>
+        <target>No orders yet</target>
+      </trans-unit>
+      <trans-unit id="fd0bda2a38c0c43850ccce1f8bd50363">
+        <source>Order %reference%, %date%</source>
+        <target>Order %reference%, %date%</target>
+      </trans-unit>
+      <trans-unit id="4a55c52edc0456a4d874142b8d9d4c97">
+        <source>The account is ready for ordering. The products of the first order will appear here, ready to add again.</source>
+        <target>The account is ready for ordering. The products of the first order will appear here, ready to add again.</target>
+      </trans-unit>
+      <trans-unit id="347e7ea93664363e0ec3c7c9f6b557cb">
+        <source>Write to the account manager</source>
+        <target>Write to the account manager</target>
+      </trans-unit>
+      <trans-unit id="759f023d3a02250b2413a3dc53fffa10">
+        <source>Your account manager</source>
+        <target>Your account manager</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

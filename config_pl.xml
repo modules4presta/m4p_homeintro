@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+	<name>m4p_homeintro</name>
+	<displayName><![CDATA[Otwarcie strony głównej i ponowne zamówienie]]></displayName>
+	<version><![CDATA[1.2.0]]></version>
+	<description><![CDATA[Początek strony głównej: dla gości nagłówek z przyciskami, dla zalogowanych klientów powitanie z ostatnim zamówieniem i jego produktami jako kartami produktów, gotowymi do ponownego dodania do koszyka.]]></description>
+	<author><![CDATA[Modules4Presta]]></author>
+	<tab><![CDATA[front_office_features]]></tab>
+	<is_configurable>1</is_configurable>
+	<need_instance>0</need_instance>
+</module>

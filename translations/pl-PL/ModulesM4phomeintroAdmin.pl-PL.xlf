@@ -1,0 +1,287 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="module" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="757181754f700c5c161e075b58e0dc92">
+        <source>Home intro and reorder board</source>
+        <target>Otwarcie strony głównej i ponowne zamówienie</target>
+      </trans-unit>
+      <trans-unit id="9a7e58ee13cb727cb7c4acc68f4cafe5">
+        <source>Settings saved.</source>
+        <target>Ustawienia zapisane.</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Zapisz</target>
+      </trans-unit>
+      <trans-unit id="ae5d01b6efa819cc7a7c05a8c57fcc2c">
+        <source>Visitors</source>
+        <target>Goście</target>
+      </trans-unit>
+      <trans-unit id="a5b08157c4ebe47948b7e07fae413270">
+        <source>Shown to visitors who are not logged in. The title is the main heading of the home page.</source>
+        <target>Widzą to osoby niezalogowane. Tytuł jest głównym nagłówkiem strony głównej.</target>
+      </trans-unit>
+      <trans-unit id="b78a3223503896721cca1303f776159b">
+        <source>Title</source>
+        <target>Tytuł</target>
+      </trans-unit>
+      <trans-unit id="94f68e5548d5142235f1f0f5415b97c8">
+        <source>Text under the title</source>
+        <target>Tekst pod tytułem</target>
+      </trans-unit>
+      <trans-unit id="269aff3ff852f50493f31b010d0a10db">
+        <source>First button</source>
+        <target>Pierwszy przycisk</target>
+      </trans-unit>
+      <trans-unit id="dfd5427f54e190f3c1bc0626a80a40c3">
+        <source>Empty: "Become a customer".</source>
+        <target>Puste: „Zostań klientem”.</target>
+      </trans-unit>
+      <trans-unit id="0b439bed5322f5b5004e981a84607405">
+        <source>First button address</source>
+        <target>Adres pierwszego przycisku</target>
+      </trans-unit>
+      <trans-unit id="6ac0e7850efb43f89f7c955bc1068f5e">
+        <source>Empty: the registration page.</source>
+        <target>Puste: strona rejestracji.</target>
+      </trans-unit>
+      <trans-unit id="35bdff837d80cb1a7726eb1f3a11e0c9">
+        <source>Second button</source>
+        <target>Drugi przycisk</target>
+      </trans-unit>
+      <trans-unit id="d1e5708b7881a90d7781bdc2ac7a38df">
+        <source>Empty: "Log in".</source>
+        <target>Puste: „Zaloguj się”.</target>
+      </trans-unit>
+      <trans-unit id="f2c6dd7251484c27564755ca4fd30bbf">
+        <source>Second button address</source>
+        <target>Adres drugiego przycisku</target>
+      </trans-unit>
+      <trans-unit id="fc8a3573c74ff80826a20ed7c1ffc592">
+        <source>Empty: the login page.</source>
+        <target>Puste: strona logowania.</target>
+      </trans-unit>
+      <trans-unit id="cce078c8970bfff051ae5cc9f5d5b15e">
+        <source>Logged-in customers</source>
+        <target>Zalogowani klienci</target>
+      </trans-unit>
+      <trans-unit id="fd107d7940a40431d0646c5fa93cd140">
+        <source>Greeting</source>
+        <target>Powitanie</target>
+      </trans-unit>
+      <trans-unit id="00512b7ecee28440d91a58d4fd83229d">
+        <source>Text under the greeting</source>
+        <target>Tekst pod powitaniem</target>
+      </trans-unit>
+      <trans-unit id="1b7233161dd8666b2f054f70851446d3">
+        <source>Shown when no price changed and every product of the last order is available; otherwise the text lists those products.</source>
+        <target>Widoczny, gdy żadna cena się nie zmieniła i wszystkie produkty z ostatniego zamówienia są dostępne; w przeciwnym razie tekst wymienia te produkty.</target>
+      </trans-unit>
+      <trans-unit id="4777b0079dc485209cabce4a34d9275e">
+        <source>Add to cart button</source>
+        <target>Przycisk dodania do koszyka</target>
+      </trans-unit>
+      <trans-unit id="46d4bd62c4ea7550a868eaef62ebf45d">
+        <source>Change in M4P &gt; Shared settings &gt; Delivery</source>
+        <target>Zmiana: M4P &gt; Ustawienia wspólne &gt; Dostawa</target>
+      </trans-unit>
+      <trans-unit id="e048654dc5a6b3bc6df6958793d96b48">
+        <source>Choose where the substitutes come from.</source>
+        <target>Wybierz, skąd pochodzą zamienniki.</target>
+      </trans-unit>
+      <trans-unit id="1cf124095a544c1503f322881f956017">
+        <source>Do not show</source>
+        <target>Nie pokazuj</target>
+      </trans-unit>
+      <trans-unit id="21f43f413b8cb469c7b83758031b1e33">
+        <source>Empty: "As last time".</source>
+        <target>Puste: „Jak ostatnio”.</target>
+      </trans-unit>
+      <trans-unit id="6548ebd0d2554794a9d818f4a803a35d">
+        <source>Empty: "Quick order".</source>
+        <target>Puste: „Szybkie zamówienie”.</target>
+      </trans-unit>
+      <trans-unit id="ffb9cceda84d76255137eda4bf347407">
+        <source>Empty: the cart page with adding products from a file and by EAN code.</source>
+        <target>Puste: koszyk z dodawaniem produktów z pliku i po kodzie EAN.</target>
+      </trans-unit>
+      <trans-unit id="0101316665d4f82adaa26d86fbbb2d6e">
+        <source>Heading</source>
+        <target>Nagłówek</target>
+      </trans-unit>
+      <trans-unit id="9fbb35734103b471641616387e4b5c3e">
+        <source>How many products to suggest in place of the ones out of the offer. 0: none.</source>
+        <target>Ile produktów proponować w miejsce tych, których nie ma już w ofercie. 0: żadnych.</target>
+      </trans-unit>
+      <trans-unit id="02ccc3446982129e6ef9ef12c69a0aa9">
+        <source>Last order list</source>
+        <target>Lista ostatniego zamówienia</target>
+      </trans-unit>
+      <trans-unit id="bafd7322c6e97d25b6299b5d6fe8920b">
+        <source>No</source>
+        <target>Nie</target>
+      </trans-unit>
+      <trans-unit id="93cba07454f06a4a960172bbd6e2a435">
+        <source>Yes</source>
+        <target>Tak</target>
+      </trans-unit>
+      <trans-unit id="a7b703ae89f58ecab9ceb74f8b6a52f5">
+        <source>Order cut-off and delivery days</source>
+        <target>Zamknięcie zamówień i dni dostaw</target>
+      </trans-unit>
+      <trans-unit id="8f90ea45715f09e1be677cf8d22a44c3">
+        <source>Now: orders until %cutoff%, deliveries on %days%.</source>
+        <target>Teraz: zamówienia do %cutoff%, dostawy: %days%.</target>
+      </trans-unit>
+      <trans-unit id="f8234d80bba26b4522a6f5306e7233e0">
+        <source>Packaging under the product name</source>
+        <target>Opakowanie pod nazwą produktu</target>
+      </trans-unit>
+      <trans-unit id="cc5716be48e466d84aa464052020c928">
+        <source>Products from the main category of the missing product</source>
+        <target>Produkty z kategorii głównej brakującego produktu</target>
+      </trans-unit>
+      <trans-unit id="9df98c5a5cbd257fe9983a82c5e80d76">
+        <source>Related products of the missing product</source>
+        <target>Produkty powiązane z brakującym produktem</target>
+      </trans-unit>
+      <trans-unit id="a98bd7518e6c0bc620e2ac397f376783">
+        <source>Quick order button</source>
+        <target>Przycisk szybkiego zamówienia</target>
+      </trans-unit>
+      <trans-unit id="c3bc14a54c1dd408e190d71a906b2f5b">
+        <source>Quick order button address</source>
+        <target>Adres przycisku szybkiego zamówienia</target>
+      </trans-unit>
+      <trans-unit id="e06beb834f10c71a17b6ac95fa7910f5">
+        <source>Set in the M4P Core module, which is not enabled in this shop, so the defaults apply.</source>
+        <target>Ustawiane w module M4P Core, który w tym sklepie nie jest włączony, więc obowiązują wartości domyślne.</target>
+      </trans-unit>
+      <trans-unit id="194769606106967434f06a98ccaa052c">
+        <source>Show the account manager</source>
+        <target>Pokaż opiekuna klienta</target>
+      </trans-unit>
+      <trans-unit id="c21e5fb94cd35a1aca750d86f4f663a0">
+        <source>Show the quick order button</source>
+        <target>Pokaż przycisk szybkiego zamówienia</target>
+      </trans-unit>
+      <trans-unit id="8580d226fcf32067314f7aedad49d998">
+        <source>Substitutes</source>
+        <target>Zamienniki</target>
+      </trans-unit>
+      <trans-unit id="cef100f48565d54334a145c7b3477c3c">
+        <source>Substitutes come from</source>
+        <target>Źródło zamienników</target>
+      </trans-unit>
+      <trans-unit id="a8a8bd45029b7c4608913dff30a64237">
+        <source>The product feature whose value is shown as "per …" under the price.</source>
+        <target>Cecha produktu, której wartość widać pod ceną jako „za …”.</target>
+      </trans-unit>
+      <trans-unit id="eac9e5ea0857a2b6a83b226ca1903b1b">
+        <source>The product feature whose value is shown under the name, e.g. "box of 12".</source>
+        <target>Cecha produktu, której wartość widać pod nazwą, np. „karton 12 szt.”.</target>
+      </trans-unit>
+      <trans-unit id="8e697d6d2bdd19aeef7d57095dd017b7">
+        <source>Unit under the price</source>
+        <target>Jednostka pod ceną</target>
+      </trans-unit>
+      <trans-unit id="0fcd83bd9f62ca080e189caca6d88126">
+        <source>Empty: the section is not shown to visitors. {cutoff} becomes the order cut-off.</source>
+        <target>Puste: goście nie widzą sekcji. W miejsce {cutoff} wstawiana jest godzina zamknięcia zamówień.</target>
+      </trans-unit>
+      <trans-unit id="2e0dedc63b4c2294c661700b35606a5f">
+        <source>{cutoff} becomes the order cut-off.</source>
+        <target>W miejsce {cutoff} wstawiana jest godzina zamknięcia zamówień.</target>
+      </trans-unit>
+      <trans-unit id="daebd54bc95217fb70432671b8c5c1b4">
+        <source>Visitors – consumer view</source>
+        <target state="final">Goście – widok dla klientów indywidualnych</target>
+      </trans-unit>
+      <trans-unit id="12c794f5c4f8483b493baf390eea25cc">
+        <source>Shown instead of the texts above when the shop shows the consumer view (M4P – Shared settings, Sales model). An empty field takes the text above.</source>
+        <target state="final">Zastępuje teksty powyżej, gdy sklep pokazuje widok dla klientów indywidualnych (M4P – Ustawienia wspólne, Model sprzedaży). Puste pole bierze tekst z sekcji powyżej.</target>
+      </trans-unit>
+      <trans-unit id="81d9278d3e6f827affe43ba74b1d93d0">
+        <source>Adds every available product of the order. Empty: "Add available to the cart".</source>
+        <target>Dodaje wszystkie dostępne produkty zamówienia. Puste: „Dodaj dostępne do koszyka”.</target>
+      </trans-unit>
+      <trans-unit id="fb958ecd52ea87ae50f12190d5929c4c">
+        <source>Category buttons</source>
+        <target>Przyciski kategorii</target>
+      </trans-unit>
+      <trans-unit id="2d7c9c89662a148eeedc64ee1f068b6c">
+        <source>Customer without orders</source>
+        <target>Klient bez zamówień</target>
+      </trans-unit>
+      <trans-unit id="62c3f05b821edc76bcef4b85fc3f7b6c">
+        <source>Empty: "Go to the catalogue".</source>
+        <target>Puste: „Przejdź do katalogu”.</target>
+      </trans-unit>
+      <trans-unit id="48bd993dd07859284b2ac6e63b12855e">
+        <source>Empty: "Good morning". {delivery} becomes the delivery day, {cutoff} the order cut-off.</source>
+        <target>Puste: „Dzień dobry”. {delivery} zmienia się w dzień dostawy, {cutoff} w godzinę przyjmowania zamówień.</target>
+      </trans-unit>
+      <trans-unit id="c697cf968e1b3262c9bca7bd3da08476">
+        <source>Empty: "Most customers start from a category or from the search with the product reference."</source>
+        <target>Puste: „Najczęściej zaczyna się od kategorii albo od wyszukiwarki z indeksem produktu.”</target>
+      </trans-unit>
+      <trans-unit id="1282666cdefb2da134b348e903e38e92">
+        <source>Empty: "No orders yet".</source>
+        <target>Puste: „Jeszcze bez zamówień”.</target>
+      </trans-unit>
+      <trans-unit id="37f471ff5308f30d8519f5ca7b6dedfa">
+        <source>Empty: "The account is ready for ordering. The products of the first order will appear here, ready to add again."</source>
+        <target>Puste: „Konto jest gotowe do zamawiania. Produkty z pierwszego zamówienia pojawią się tutaj, gotowe do ponownego dodania.”</target>
+      </trans-unit>
+      <trans-unit id="29c2d61fdfa7d257470cd25e68e31be9">
+        <source>Empty: the top category of the shop.</source>
+        <target>Puste: główna kategoria sklepu.</target>
+      </trans-unit>
+      <trans-unit id="d694ff004ed5105ceb09aafd05a868f0">
+        <source>From 1 to 12. The rest of the order is on the order page, linked next to the heading.</source>
+        <target>Od 1 do 12. Reszta zamówienia jest na stronie zamówienia, z linkiem obok nagłówka.</target>
+      </trans-unit>
+      <trans-unit id="f71a2953f3c7cd5cdacc13526472d241">
+        <source>Main button</source>
+        <target>Główny przycisk</target>
+      </trans-unit>
+      <trans-unit id="c789cb8f1c64e5b471cf2feb45e13817">
+        <source>Main button address</source>
+        <target>Adres głównego przycisku</target>
+      </trans-unit>
+      <trans-unit id="becc91b13018469763ca47197427cec8">
+        <source>Product cards</source>
+        <target>Karty produktów</target>
+      </trans-unit>
+      <trans-unit id="f812dc206559002a711d7e25ebec712a">
+        <source>Show the delivery day and the time left to order</source>
+        <target>Pokaż dzień dostawy i czas na zamówienie</target>
+      </trans-unit>
+      <trans-unit id="07b7915a6335c6114b746ada78c685ff">
+        <source>Shown in place of the last order list until the customer places the first order.</source>
+        <target>Widać w miejscu listy ostatniego zamówienia, dopóki klient nie złoży pierwszego zamówienia.</target>
+      </trans-unit>
+      <trans-unit id="098f5581b5c00de6dfef1f3ef6dc447b">
+        <source>Shown next to the main button, in the order of the menu.</source>
+        <target>Stoją obok głównego przycisku, w kolejności z menu.</target>
+      </trans-unit>
+      <trans-unit id="9dffbf69ffba8bc38bc4e01abf4b1675">
+        <source>Text</source>
+        <target>Tekst</target>
+      </trans-unit>
+      <trans-unit id="24d6dc16ad000ef97e467d5a00e3b6d9">
+        <source>The opening of the home page: a heading with calls to action for visitors, and for logged-in customers a greeting with their last order and its products as product cards, ready to add to the cart again.</source>
+        <target>Początek strony głównej: dla gości nagłówek z przyciskami, dla zalogowanych klientów powitanie z ostatnim zamówieniem i jego produktami jako kartami produktów, gotowymi do ponownego dodania do koszyka.</target>
+      </trans-unit>
+      <trans-unit id="e2bb34258848b0362be2a0d6f7c256c0">
+        <source>The products of the customer's last order as product cards at today's prices, with the quantity of that order in the quantity field.</source>
+        <target>Produkty z ostatniego zamówienia klienta jako karty produktów z dzisiejszymi cenami, z ilością z tamtego zamówienia w polu ilości.</target>
+      </trans-unit>
+      <trans-unit id="f48d1328e12d8ae20b34457eed36f3e5">
+        <source>Logged-in customers see a greeting, a link to their last order, the account manager and the products of that order, ready to add to the cart again, above the home page content and the slider.</source>
+        <target>Zalogowany klient widzi powitanie, link do ostatniego zamówienia, opiekuna i produkty z tego zamówienia, gotowe do ponownego dodania do koszyka – nad treścią strony głównej i sliderem.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,55 @@
+/*
+ * m4p_homeintro
+ *
+ * @author    Modules4Presta <contact@modules4presta.io>
+ * @copyright 2026 Nice Code sp. z o.o. (Modules4Presta)
+ * @license   https://opensource.org/licenses/MIT MIT License
+ */
+/* Base layout; a theme sets the type, colours and spacing between sections. */
+.m4p-intro { display: grid; gap: 24px; min-width: 0; }
+.m4p-intro__title { margin: 0; }
+.m4p-intro__lead { max-width: 58ch; margin: 12px 0 0; }
+.m4p-intro__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.m4p-intro__actions .m4p-icon { margin-right: 6px; vertical-align: -3px; }
+.m4p-intro__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 24px; margin: 0; }
+.m4p-intro__facts dt { font-weight: 400; }
+.m4p-intro__facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.m4p-reorder { min-width: 0; }
+.m4p-reorder__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 16px; }
+.m4p-reorder__title { margin: 0; }
+.m4p-reorder__act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-left: auto; }
+.m4p-reorder__status { margin: 0 0 16px; }
+.m4p-reorder__status[hidden], .m4p-reorder__status-icon { display: none; }
+.m4p-reorder__status-body { flex: 1; min-width: 0; }
+.m4p-reorder__status-body > * { margin: 0; }
+.m4p-msg--success > .m4p-reorder__status-icon--success,
+.m4p-msg--warning > .m4p-reorder__status-icon--warning,
+.m4p-msg--danger > .m4p-reorder__status-icon--danger,
+.m4p-msg--info > .m4p-reorder__status-icon--info { display: block; flex: none; }
+/* Fallback for themes without the m4p-msg component; :where() lets the theme's rules win. */
+:where(.m4p-reorder__status.m4p-msg) { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: var(--r-md, 6px); background: var(--accent-wash, #e2ecea); color: var(--text, #1c1c1a); }
+:where(.m4p-reorder__status.m4p-msg--success) { background: var(--success-bg, #e6f4ec); }
+:where(.m4p-reorder__status.m4p-msg--warning) { background: var(--signal-wash, #f7e7bf); }
+:where(.m4p-reorder__status.m4p-msg--danger) { background: var(--danger-bg, #fbeceb); }
+:where(.m4p-reorder__status .m4p-msg__title) { font-weight: 600; }
+:where(.m4p-reorder__status .m4p-msg__action) { display: inline-block; font-weight: 600; }
+:where(.m4p-reorder__status.m4p-msg--success .m4p-reorder__status-icon) { color: var(--success, #1a7a3e); }
+:where(.m4p-reorder__status.m4p-msg--warning .m4p-reorder__status-icon) { color: var(--warn, #8a5a00); }
+:where(.m4p-reorder__status.m4p-msg--danger .m4p-reorder__status-icon) { color: var(--danger-strong, #c0392b); }
+:where(.m4p-reorder__status.m4p-msg--info .m4p-reorder__status-icon) { color: var(--accent, #0f5257); }
+.m4p-intro__meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.m4p-intro__chip { display: inline-flex; align-items: center; gap: 6px; }
+
+.m4p-reorder__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.m4p-reorder__all { font-weight: 600; }
+.m4p-reorder--empty { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 300px); gap: 20px; padding: 20px; }
+.m4p-reorder__empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.m4p-reorder__manager { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+.m4p-reorder__manager p { margin: 0; }
+.m4p-reorder__manager-photo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+
+@media (max-width: 720px) {
+  .m4p-reorder__act { margin-left: 0; }
+  .m4p-reorder--empty { grid-template-columns: minmax(0, 1fr); }
+}
