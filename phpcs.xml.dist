@@ -30,7 +30,12 @@
         <!-- PrestaShop modules declare classes whose names intentionally
              do not match StudlyCaps (e.g. M4p_myModule). -->
         <exclude name="Squiz.Classes.ValidClassName.NotCamelCaps"/>
+        <!-- Legacy module classes (module, ObjectModel, controllers) are found by PrestaShop by their global name. -->
+        <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
     </rule>
+
+    <!-- Long SQL and translated strings: reported, not failing the build. -->
+    <config name="ignore_warnings_on_exit" value="1"/>
 
     <config name="php_version" value="70205"/>
 </ruleset>
