@@ -1,4 +1,5 @@
 <?php
+
 /**
  * m4p_homeintro
  *
@@ -6,6 +7,7 @@
  * @copyright 2026 Nice Code sp. z o.o. (Modules4Presta)
  * @license   https://opensource.org/licenses/MIT MIT License
  */
+
 declare(strict_types=1);
 
 if (!defined('_PS_VERSION_')) {

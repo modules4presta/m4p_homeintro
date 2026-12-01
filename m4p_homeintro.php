@@ -1,4 +1,5 @@
 <?php
+
 /**
  * m4p_homeintro
  *
@@ -6,6 +7,7 @@
  * @copyright 2026 Nice Code sp. z o.o. (Modules4Presta)
  * @license   https://opensource.org/licenses/MIT MIT License
  */
+
 declare(strict_types=1);
 
 if (!defined('_PS_VERSION_')) {
@@ -294,7 +296,7 @@ class M4p_Homeintro extends Module
                 ->innerJoin('category_lang', 'cl', 'cl.id_category = c.id_category AND cl.id_shop = cs.id_shop AND cl.id_lang = ' . (int) $this->context->language->id)
                 ->where('c.active = 1')
                 ->where('c.id_parent = ' . $root)
-                ->orderBy('cs.position ASC')
+                ->orderBy('cs.position ASC'),
         ) ?: [];
 
         return array_map(static function (array $row): array {
@@ -484,7 +486,7 @@ class M4p_Homeintro extends Module
             $this->context->link,
             new PriceFormatter(),
             new ProductColorsRetriever(),
-            $this->context->getTranslator()
+            $this->context->getTranslator(),
         );
         $settings = (new ProductPresenterFactory($this->context))->getPresentationSettings();
 

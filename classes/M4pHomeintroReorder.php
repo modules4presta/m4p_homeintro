@@ -1,4 +1,5 @@
 <?php
+
 /**
  * m4p_homeintro
  *
@@ -6,6 +7,7 @@
  * @copyright 2026 Nice Code sp. z o.o. (Modules4Presta)
  * @license   https://opensource.org/licenses/MIT MIT License
  */
+
 declare(strict_types=1);
 
 if (!defined('_PS_VERSION_')) {
@@ -66,7 +68,7 @@ class M4pHomeintroReorder
                 ->select('product_id, product_attribute_id, product_name, product_quantity, unit_price_tax_excl, unit_price_tax_incl')
                 ->from('order_detail')
                 ->where('id_order = ' . (int) $order->id)
-                ->orderBy('id_order_detail ASC')
+                ->orderBy('id_order_detail ASC'),
         ) ?: [];
         $sameCurrency = (int) $order->id_currency === (int) $this->context->currency->id;
 
@@ -258,7 +260,7 @@ class M4pHomeintroReorder
                 ->where('p.active = 1')
                 ->where('p.visibility IN (\'both\', \'catalog\')')
                 ->where('p.id_product NOT IN (' . implode(',', array_map('intval', $inOrder)) . ')')
-                ->orderBy('p.id_product ASC')
+                ->orderBy('p.id_product ASC'),
         ) ?: [];
 
         return array_map('intval', array_column($rows, 'id_product'));
