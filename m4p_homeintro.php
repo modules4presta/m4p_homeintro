@@ -16,6 +16,7 @@ if (!defined('_PS_VERSION_')) {
 
 require_once __DIR__ . '/classes/M4pHomeintroSchedule.php';
 require_once __DIR__ . '/classes/M4pHomeintroReorder.php';
+require_once __DIR__ . '/classes/M4pHomeintroSeed.php';
 
 use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
 use PrestaShop\PrestaShop\Adapter\Presenter\Product\ProductListingPresenter;
@@ -52,7 +53,7 @@ class M4p_Homeintro extends Module
     {
         $this->name = 'm4p_homeintro';
         $this->tab = 'front_office_features';
-        $this->version = '1.2.0';
+        $this->version = '1.3.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -73,7 +74,8 @@ class M4p_Homeintro extends Module
     {
         return parent::install()
             && $this->registerHook(['displayHome', 'displayContentWrapperTop', 'actionFrontControllerSetMedia'])
-            && $this->installDefaults();
+            && $this->installDefaults()
+            && M4pHomeintroSeed::run();
     }
 
     /** Writes the default of every setting that has no value yet; also run by the upgrade. */

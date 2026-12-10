@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-10
+
+### Added
+
+- A fresh install fills in the heading, lead and buttons for both views of the shop and the greeting of signed-in
+  customers, in Polish and English; a shop that already has a heading keeps its texts.
+
 ## [1.2.0] - 2026-11-26
 
 ### Changed
