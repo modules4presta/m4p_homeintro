@@ -63,13 +63,18 @@ The module performs no core overrides and adds no database tables; its settings 
 
 ## Configuration options
 
-| Section | Fields |
-|---|---|
-| **Visitors** | Title (empty: the section is not shown to visitors), text under it, two buttons with label and address – per language; `{cutoff}` becomes the order cut-off. |
-| **Visitors – consumer view** | The same texts for the consumer view of the `m4p_core` sales model; an empty field takes the text above. |
-| **Logged-in customers** | Greeting (`{delivery}`, `{cutoff}`), text under it, switch for the delivery day and the time left to order, quick order button with its address and a switch, account manager switch. |
-| **Last order list** | Heading, add-to-cart button, product cards (1–12, 4 by default), features shown as packaging and unit, number of substitutes (0 turns them off) and their source. |
-| **Customer without orders** | Text under the greeting, heading, text, main button with its address (empty: the top category), category buttons chosen from the top-level categories. |
+The page opens with the module state: whether visitors see the heading, the number of product cards and substitutes,
+and the order cut-off from `m4p_core`. The settings are on three tabs; one **Save changes** bar saves all of them.
+
+| Tab | Card | Fields |
+|---|---|---|
+| **Visitors** | Heading for visitors | Title (empty: the section is not shown to visitors), text under it, two buttons with label and address – per language; `{cutoff}` becomes the order cut-off. |
+| | Consumer view | The same texts for the consumer view of the `m4p_core` sales model; an empty field takes the text above. |
+| **Logged-in customers** | Greeting | Greeting (`{delivery}`, `{cutoff}`), text under it, quick order button with its address. |
+| | Last order list | Heading, add-to-cart button. |
+| | Customer without orders | Text under the greeting, heading, text, main button with its address (empty: the top category), category buttons chosen from the top-level categories. |
+| **Behaviour** | Greeting | Switches for the delivery day and the time left to order, the quick order button and the account manager. |
+| | Last order list | Product cards (1–12, 4 by default), features shown as packaging and unit, number of substitutes (0 turns them off) and their source: the same main category or the related products. |
 
 ## Frequently asked questions
 

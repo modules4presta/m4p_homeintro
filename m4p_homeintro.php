@@ -46,6 +46,8 @@ class M4p_Homeintro extends Module
         'M4P_HI_EMPTY_CATEGORIES' => '',
     ];
     public const CORE_MODULE = 'm4p_core';
+    private const PAGE_ID = 'm4p-homeintro';
+    private const SUBMIT = 'submitM4pHomeintro';
     private const DEFAULT_CUTOFF = '14:00';
     private const DEFAULT_DAYS = '1,2,3,4,5';
 
@@ -53,7 +55,7 @@ class M4p_Homeintro extends Module
     {
         $this->name = 'm4p_homeintro';
         $this->tab = 'front_office_features';
-        $this->version = '1.3.0';
+        $this->version = '1.4.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -109,16 +111,36 @@ class M4p_Homeintro extends Module
 
     public function getContent(): string
     {
-        $output = Tools::isSubmit('submitM4pHomeintro') ? $this->save() : '';
+        $alerts = [];
+        if (Tools::isSubmit(self::SUBMIT)) {
+            $error = $this->save();
+            if ($error === '') {
+                Tools::redirectAdmin($this->adminUrl(['saved' => 1]));
+            }
+            $alerts[] = ['type' => 'danger', 'text' => $error];
+        } elseif (Tools::getValue('saved')) {
+            $alerts[] = ['type' => 'success', 'text' => $this->trans('Settings saved.', [], 'Modules.M4phomeintro.Admin')];
+        }
 
-        return $output . $this->renderForm();
+        $controller = $this->context->controller;
+        $controller->addCSS($this->_path . 'views/css/m4p-admin.css?v=' . filemtime(__DIR__ . '/views/css/m4p-admin.css'), 'all');
+        $controller->addJS($this->_path . 'views/js/m4p-admin.js?v=' . filemtime(__DIR__ . '/views/js/m4p-admin.js'));
+        $this->context->smarty->assign('m4p_page', $this->adminPage($alerts));
+
+        return $this->context->smarty->fetch(__DIR__ . '/views/templates/admin/m4p-admin/page.tpl');
     }
 
+    private function adminUrl(array $params = []): string
+    {
+        return $this->context->link->getAdminLink('AdminModules', true, [], array_merge(['configure' => $this->name], $params));
+    }
+
+    /** Saves every setting; returns the error to show, or an empty string. */
     private function save(): string
     {
         $source = (string) Tools::getValue('M4P_HI_SUBST_SOURCE');
         if (!in_array($source, self::SUBSTITUTE_SOURCES, true)) {
-            return $this->displayError($this->trans('Choose where the substitutes come from.', [], 'Modules.M4phomeintro.Admin'));
+            return $this->trans('Choose where the substitutes come from.', [], 'Modules.M4phomeintro.Admin');
         }
 
         foreach (self::TEXT_KEYS as $key) {
@@ -128,10 +150,10 @@ class M4p_Homeintro extends Module
             }
             Configuration::updateValue($key, $values);
         }
-        $features = array_column(Feature::getFeatures((int) $this->context->language->id), 'id_feature');
+        $features = array_map('intval', array_column(Feature::getFeatures((int) $this->context->language->id), 'id_feature'));
         foreach (['M4P_HI_PACK_FEATURE', 'M4P_HI_UNIT_FEATURE'] as $key) {
             $idFeature = (int) Tools::getValue($key);
-            Configuration::updateValue($key, in_array($idFeature, array_map('intval', $features), true) ? $idFeature : 0);
+            Configuration::updateValue($key, in_array($idFeature, $features, true) ? $idFeature : 0);
         }
         Configuration::updateValue('M4P_HI_ROWS', max(1, min(12, (int) Tools::getValue('M4P_HI_ROWS'))));
         Configuration::updateValue('M4P_HI_FACTS_SHOW', (int) (bool) Tools::getValue('M4P_HI_FACTS_SHOW'));
@@ -139,151 +161,292 @@ class M4p_Homeintro extends Module
         Configuration::updateValue('M4P_HI_MANAGER_SHOW', (int) (bool) Tools::getValue('M4P_HI_MANAGER_SHOW'));
         Configuration::updateValue('M4P_HI_SUBST_COUNT', max(0, min(10, (int) Tools::getValue('M4P_HI_SUBST_COUNT'))));
         Configuration::updateValue('M4P_HI_SUBST_SOURCE', $source);
-        $categories = array_map('intval', (array) Tools::getValue('M4P_HI_EMPTY_CATEGORIES', []));
+        $checked = array_map('intval', array_keys(array_filter((array) Tools::getValue('M4P_HI_EMPTY_CATEGORIES', []))));
         $known = array_map('intval', array_column($this->categoryOptions(), 'id'));
-        Configuration::updateValue('M4P_HI_EMPTY_CATEGORIES', implode(',', array_values(array_intersect($categories, $known))));
+        Configuration::updateValue('M4P_HI_EMPTY_CATEGORIES', implode(',', array_values(array_intersect($known, $checked))));
 
-        return $this->displayConfirmation($this->trans('Settings saved.', [], 'Modules.M4phomeintro.Admin'));
+        return '';
     }
 
-    private function renderForm(): string
+    /** @return mixed the posted value after a failed save, otherwise the stored one */
+    private function formValue(string $key)
     {
-        $helper = new HelperForm();
-        $helper->module = $this;
-        $helper->name_controller = $this->name;
-        $helper->token = Tools::getAdminTokenLite('AdminModules');
-        $helper->currentIndex = AdminController::$currentIndex . '&configure=' . $this->name;
-        $helper->submit_action = 'submitM4pHomeintro';
-        $helper->default_form_language = (int) Configuration::get('PS_LANG_DEFAULT');
-        $helper->allow_employee_form_lang = (int) Configuration::get('PS_BO_ALLOW_EMPLOYEE_FORM_LANG');
-        $helper->languages = $this->context->controller->getLanguages();
-        foreach (self::TEXT_KEYS as $key) {
-            foreach (Language::getIDs(false) as $idLang) {
-                $helper->fields_value[$key][$idLang] = Tools::getValue($key . '_' . $idLang, (string) Configuration::get($key, $idLang));
+        return Tools::isSubmit(self::SUBMIT) ? Tools::getValue($key) : $this->setting($key);
+    }
+
+    /** @return array<int, string> */
+    private function formTexts(string $key): array
+    {
+        $values = [];
+        foreach (Language::getIDs(false) as $idLang) {
+            $values[$idLang] = Tools::isSubmit(self::SUBMIT) ? (string) Tools::getValue($key . '_' . $idLang) : (string) Configuration::get($key, $idLang);
+        }
+
+        return $values;
+    }
+
+    private function adminPage(array $alerts): array
+    {
+        $languages = [];
+        foreach (Language::getLanguages(false) as $language) {
+            $languages[] = ['id' => (int) $language['id_lang'], 'iso' => (string) $language['iso_code'], 'name' => (string) $language['name']];
+        }
+        $enabled = Module::isEnabled($this->name);
+        $repository = 'https://github.com/modules4presta/' . $this->name;
+
+        return [
+            'id' => self::PAGE_ID,
+            'action' => $this->adminUrl(),
+            'submit_name' => self::SUBMIT,
+            'lang_id' => (int) $this->context->language->id,
+            'languages' => $languages,
+            'header' => [
+                'logo' => $this->_path . 'views/img/brand/m4p-free.svg',
+                'mark' => 'HI',
+                'name' => $this->displayName,
+                'purpose' => $this->trans('A heading for visitors and, for logged-in customers, their last order to repeat, at the top of the home page.', [], 'Modules.M4phomeintro.Admin'),
+                'version' => $this->version,
+                'enabled' => $enabled,
+                'status' => $enabled ? $this->trans('Enabled', [], 'Modules.M4phomeintro.Admin') : $this->trans('Disabled', [], 'Modules.M4phomeintro.Admin'),
+                'update' => $this->updateState(),
+                'links' => [
+                    ['label' => $this->trans('Documentation', [], 'Modules.M4phomeintro.Admin'), 'url' => $repository . '#readme'],
+                    ['label' => $this->trans('Changes', [], 'Modules.M4phomeintro.Admin'), 'url' => $repository . '/blob/main/CHANGELOG.md'],
+                    ['label' => $this->trans('Help', [], 'Modules.M4phomeintro.Admin'), 'url' => $repository . '/issues'],
+                ],
+            ],
+            'tiles' => $this->stateTiles(),
+            'alerts' => $alerts,
+            'tabs' => [
+                ['id' => 'visitors', 'label' => $this->trans('Visitors', [], 'Modules.M4phomeintro.Admin'), 'cards' => $this->visitorCards()],
+                ['id' => 'customers', 'label' => $this->trans('Logged-in customers', [], 'Modules.M4phomeintro.Admin'), 'cards' => $this->customerCards()],
+                ['id' => 'behaviour', 'label' => $this->trans('Behaviour', [], 'Modules.M4phomeintro.Admin'), 'cards' => $this->behaviourCards()],
+            ],
+            'i18n' => [
+                'state' => $this->trans('Module state', [], 'Modules.M4phomeintro.Admin'),
+                'tasks' => $this->trans('Settings', [], 'Modules.M4phomeintro.Admin'),
+                'changed' => $this->trans('Changed fields: %count%', [], 'Modules.M4phomeintro.Admin'),
+                'saving' => $this->trans('Saving…', [], 'Modules.M4phomeintro.Admin'),
+                'discard' => $this->trans('Discard changes', [], 'Modules.M4phomeintro.Admin'),
+                'save' => $this->trans('Save changes', [], 'Modules.M4phomeintro.Admin'),
+                'select_all' => $this->trans('Select all', [], 'Modules.M4phomeintro.Admin'),
+                'selected' => $this->trans('Selected %checked% of %total%', [], 'Modules.M4phomeintro.Admin'),
+                'field_language' => $this->trans('Field language', [], 'Modules.M4phomeintro.Admin'),
+                'filled' => $this->trans('Filled in', [], 'Modules.M4phomeintro.Admin'),
+                'empty' => $this->trans('Empty', [], 'Modules.M4phomeintro.Admin'),
+                'empty_languages' => $this->trans('Empty languages: %count%', [], 'Modules.M4phomeintro.Admin'),
+                'on' => $this->trans('Yes', [], 'Modules.M4phomeintro.Admin'),
+                'off' => $this->trans('No', [], 'Modules.M4phomeintro.Admin'),
+            ],
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function textField(string $key, string $label, string $help = '', bool $long = false): array
+    {
+        return [
+            'type' => $long ? 'ml_textarea' : 'ml_text', 'name' => $key, 'label' => $label, 'help' => $help,
+            'value' => $this->formTexts($key), 'rows' => 3,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function switchField(string $key, string $label, string $help = ''): array
+    {
+        return ['type' => 'switch', 'name' => $key, 'label' => $label, 'help' => $help, 'value' => (int) (bool) $this->formValue($key)];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function visitorCards(): array
+    {
+        return [
+            [
+                'title' => $this->trans('Heading for visitors', [], 'Modules.M4phomeintro.Admin'),
+                'desc' => $this->trans('Shown to visitors who are not logged in. The title is the main heading of the home page.', [], 'Modules.M4phomeintro.Admin'),
+                'fields' => [
+                    $this->textField('M4P_HI_TITLE', $this->trans('Title', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the section is not shown to visitors. {cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_LEAD', $this->trans('Text under the title', [], 'Modules.M4phomeintro.Admin'), $this->trans('{cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin'), true),
+                    $this->textField('M4P_HI_CTA1_LABEL', $this->trans('First button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Become a customer".', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_CTA1_URL', $this->trans('First button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the registration page.', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_CTA2_LABEL', $this->trans('Second button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Log in".', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_CTA2_URL', $this->trans('Second button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the login page.', [], 'Modules.M4phomeintro.Admin')),
+                ],
+            ],
+            [
+                'title' => $this->trans('Consumer view', [], 'Modules.M4phomeintro.Admin'),
+                'desc' => $this->trans('Shown instead of the texts above when the shop shows the consumer view (M4P – Shared settings, Sales model). An empty field takes the text above.', [], 'Modules.M4phomeintro.Admin'),
+                'fields' => [
+                    $this->textField('M4P_HI_TITLE_B2C', $this->trans('Title', [], 'Modules.M4phomeintro.Admin'), $this->trans('{cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_LEAD_B2C', $this->trans('Text under the title', [], 'Modules.M4phomeintro.Admin'), $this->trans('{cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin'), true),
+                    $this->textField('M4P_HI_CTA1_LABEL_B2C', $this->trans('First button', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_CTA1_URL_B2C', $this->trans('First button address', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_CTA2_LABEL_B2C', $this->trans('Second button', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_CTA2_URL_B2C', $this->trans('Second button address', [], 'Modules.M4phomeintro.Admin')),
+                ],
+            ],
+        ];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function customerCards(): array
+    {
+        $checked = $this->emptyCategoryIds();
+        $categories = array_map(static function (array $category) use ($checked): array {
+            return ['name' => 'M4P_HI_EMPTY_CATEGORIES[' . $category['id'] . ']', 'label' => $category['name'], 'checked' => in_array($category['id'], $checked, true)];
+        }, $this->categoryOptions());
+
+        return [
+            [
+                'title' => $this->trans('Greeting', [], 'Modules.M4phomeintro.Admin'),
+                'desc' => $this->trans('Logged-in customers see a greeting, a link to their last order, the account manager and the products of that order, ready to add to the cart again, above the home page content and the slider.', [], 'Modules.M4phomeintro.Admin'),
+                'fields' => [
+                    $this->textField('M4P_HI_GREETING', $this->trans('Greeting', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Good morning". {delivery} becomes the delivery day, {cutoff} the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_LEAD_IN', $this->trans('Text under the greeting', [], 'Modules.M4phomeintro.Admin'), $this->trans('Shown when no price changed and every product of the last order is available; otherwise the text lists those products.', [], 'Modules.M4phomeintro.Admin'), true),
+                    $this->textField('M4P_HI_QUICK_LABEL', $this->trans('Quick order button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Quick order".', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_QUICK_URL', $this->trans('Quick order button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the cart page with adding products from a file and by EAN code.', [], 'Modules.M4phomeintro.Admin')),
+                ],
+            ],
+            [
+                'title' => $this->trans('Last order list', [], 'Modules.M4phomeintro.Admin'),
+                'desc' => $this->trans('The products of the customer\'s last order as product cards at today\'s prices, with the quantity of that order in the quantity field.', [], 'Modules.M4phomeintro.Admin'),
+                'fields' => [
+                    $this->textField('M4P_HI_BOARD_TITLE', $this->trans('Heading', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "As last time".', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_BOARD_ADD', $this->trans('Add to cart button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Adds every available product of the order. Empty: "Add available to the cart".', [], 'Modules.M4phomeintro.Admin')),
+                ],
+            ],
+            [
+                'title' => $this->trans('Customer without orders', [], 'Modules.M4phomeintro.Admin'),
+                'desc' => $this->trans('Shown in place of the last order list until the customer places the first order.', [], 'Modules.M4phomeintro.Admin'),
+                'fields' => [
+                    $this->textField('M4P_HI_LEAD_EMPTY', $this->trans('Text under the greeting', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "The account is ready for ordering. The products of the first order will appear here, ready to add again."', [], 'Modules.M4phomeintro.Admin'), true),
+                    $this->textField('M4P_HI_EMPTY_TITLE', $this->trans('Heading', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "No orders yet".', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_EMPTY_TEXT', $this->trans('Text', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Most customers start from a category or from the search with the product reference."', [], 'Modules.M4phomeintro.Admin'), true),
+                    $this->textField('M4P_HI_EMPTY_LABEL', $this->trans('Main button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Go to the catalogue".', [], 'Modules.M4phomeintro.Admin')),
+                    $this->textField('M4P_HI_EMPTY_URL', $this->trans('Main button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the top category of the shop.', [], 'Modules.M4phomeintro.Admin')),
+                    [
+                        'type' => 'checklist', 'label' => $this->trans('Category buttons', [], 'Modules.M4phomeintro.Admin'), 'items' => $categories,
+                        'help' => $this->trans('Shown next to the main button, in the order of the menu.', [], 'Modules.M4phomeintro.Admin'),
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function behaviourCards(): array
+    {
+        $features = [['value' => 0, 'label' => $this->trans('Do not show', [], 'Modules.M4phomeintro.Admin')]];
+        foreach (Feature::getFeatures((int) $this->context->language->id) as $feature) {
+            $features[] = ['value' => (int) $feature['id_feature'], 'label' => (string) $feature['name']];
+        }
+
+        return [
+            [
+                'title' => $this->trans('Greeting', [], 'Modules.M4phomeintro.Admin'),
+                'desc' => $this->trans('What a logged-in customer sees next to the greeting.', [], 'Modules.M4phomeintro.Admin'),
+                'layout' => 'rows',
+                'fields' => [
+                    $this->switchField('M4P_HI_FACTS_SHOW', $this->trans('Show the delivery day and the time left to order', [], 'Modules.M4phomeintro.Admin'), $this->scheduleSummary()),
+                    $this->switchField('M4P_HI_QUICK_SHOW', $this->trans('Show the quick order button', [], 'Modules.M4phomeintro.Admin')),
+                    $this->switchField('M4P_HI_MANAGER_SHOW', $this->trans('Show the account manager', [], 'Modules.M4phomeintro.Admin')),
+                ],
+            ],
+            [
+                'title' => $this->trans('Last order list', [], 'Modules.M4phomeintro.Admin'),
+                'layout' => 'rows',
+                'fields' => [
+                    [
+                        'type' => 'number', 'name' => 'M4P_HI_ROWS', 'value' => $this->formValue('M4P_HI_ROWS'), 'min' => 1, 'max' => 12,
+                        'label' => $this->trans('Product cards', [], 'Modules.M4phomeintro.Admin'),
+                        'help' => $this->trans('From 1 to 12. The rest of the order is on the order page, linked next to the heading.', [], 'Modules.M4phomeintro.Admin'),
+                    ],
+                    [
+                        'type' => 'select', 'name' => 'M4P_HI_PACK_FEATURE', 'value' => (int) $this->formValue('M4P_HI_PACK_FEATURE'), 'options' => $features,
+                        'label' => $this->trans('Packaging under the product name', [], 'Modules.M4phomeintro.Admin'),
+                        'help' => $this->trans('The product feature whose value is shown under the name, e.g. "box of 12".', [], 'Modules.M4phomeintro.Admin'),
+                    ],
+                    [
+                        'type' => 'select', 'name' => 'M4P_HI_UNIT_FEATURE', 'value' => (int) $this->formValue('M4P_HI_UNIT_FEATURE'), 'options' => $features,
+                        'label' => $this->trans('Unit under the price', [], 'Modules.M4phomeintro.Admin'),
+                        'help' => $this->trans('The product feature whose value is shown as "per …" under the price.', [], 'Modules.M4phomeintro.Admin'),
+                    ],
+                    [
+                        'type' => 'number', 'name' => 'M4P_HI_SUBST_COUNT', 'value' => $this->formValue('M4P_HI_SUBST_COUNT'), 'min' => 0, 'max' => 10,
+                        'label' => $this->trans('Substitutes', [], 'Modules.M4phomeintro.Admin'),
+                        'help' => $this->trans('How many products to suggest in place of the ones out of the offer. 0: none.', [], 'Modules.M4phomeintro.Admin'),
+                    ],
+                    [
+                        'type' => 'select', 'name' => 'M4P_HI_SUBST_SOURCE', 'value' => (string) $this->formValue('M4P_HI_SUBST_SOURCE'),
+                        'label' => $this->trans('Substitutes come from', [], 'Modules.M4phomeintro.Admin'),
+                        'help' => $this->trans('Where to look for products in place of a missing one.', [], 'Modules.M4phomeintro.Admin'),
+                        'options' => [
+                            ['value' => 'category', 'label' => $this->trans('The same main category', [], 'Modules.M4phomeintro.Admin')],
+                            ['value' => 'accessories', 'label' => $this->trans('Related products', [], 'Modules.M4phomeintro.Admin')],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Update line of the header from m4p_core's update check; null hides it when m4p_core is not there.
+     *
+     * @return array{type: string, label: string, url: string}|null
+     */
+    private function updateState(): ?array
+    {
+        if (!Module::isEnabled(self::CORE_MODULE)) {
+            return null;
+        }
+        Module::getInstanceByName(self::CORE_MODULE);
+        if (!class_exists('M4pCoreUpdates')) {
+            return null;
+        }
+        foreach (M4pCoreUpdates::components() as $row) {
+            if ($row['theme'] || $row['name'] !== $this->name) {
+                continue;
+            }
+            if ($row['state'] === M4pCoreUpdates::STATE_UPDATE) {
+                return ['type' => 'info', 'label' => $this->trans('Version %version% available', ['%version%' => $row['available']], 'Modules.M4phomeintro.Admin'), 'url' => (string) $row['url']];
+            }
+            if ($row['state'] === M4pCoreUpdates::STATE_CURRENT) {
+                return ['type' => 'success', 'label' => $this->trans('Up to date', [], 'Modules.M4phomeintro.Admin'), 'url' => ''];
             }
         }
-        foreach (array_keys(self::DEFAULTS) as $key) {
-            $helper->fields_value[$key] = Tools::getValue($key, $this->setting($key));
-        }
-        $helper->fields_value['M4P_HI_EMPTY_CATEGORIES[]'] = $this->emptyCategoryIds();
 
-        $text = static function (string $name, string $label, string $desc = ''): array {
-            return ['type' => 'text', 'name' => $name, 'label' => $label, 'lang' => true, 'desc' => $desc];
-        };
-        $area = static function (string $name, string $label, string $desc = ''): array {
-            return ['type' => 'textarea', 'name' => $name, 'label' => $label, 'lang' => true, 'rows' => 3, 'desc' => $desc];
-        };
-        $switch = function (string $name, string $label): array {
-            return [
-                'type' => 'switch', 'name' => $name, 'label' => $label, 'is_bool' => true,
-                'values' => [
-                    ['id' => $name . '_on', 'value' => 1, 'label' => $this->trans('Yes', [], 'Modules.M4phomeintro.Admin')],
-                    ['id' => $name . '_off', 'value' => 0, 'label' => $this->trans('No', [], 'Modules.M4phomeintro.Admin')],
-                ],
-            ];
-        };
-        $save = ['title' => $this->trans('Save', [], 'Modules.M4phomeintro.Admin')];
-        $features = [['id' => 0, 'name' => $this->trans('Do not show', [], 'Modules.M4phomeintro.Admin')]];
-        foreach (Feature::getFeatures((int) $this->context->language->id) as $feature) {
-            $features[] = ['id' => (int) $feature['id_feature'], 'name' => (string) $feature['name']];
-        }
-        $sources = [
-            ['id' => 'category', 'name' => $this->trans('Products from the main category of the missing product', [], 'Modules.M4phomeintro.Admin')],
-            ['id' => 'accessories', 'name' => $this->trans('Related products of the missing product', [], 'Modules.M4phomeintro.Admin')],
+        return ['type' => 'neutral', 'label' => $this->trans('Updates: not checked', [], 'Modules.M4phomeintro.Admin'), 'url' => ''];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function stateTiles(): array
+    {
+        $titled = trim((string) Configuration::get('M4P_HI_TITLE', (int) Configuration::get('PS_LANG_DEFAULT'))) !== '';
+        $substitutes = (int) $this->setting('M4P_HI_SUBST_COUNT');
+        $info = $this->trans('Information', [], 'Modules.M4phomeintro.Admin');
+
+        return [
+            [
+                'label' => $this->trans('Heading for visitors', [], 'Modules.M4phomeintro.Admin'),
+                'value' => $titled ? $this->trans('Shown', [], 'Modules.M4phomeintro.Admin') : $this->trans('Hidden', [], 'Modules.M4phomeintro.Admin'),
+                'state' => $titled ? 'ok' : 'warning',
+                'state_label' => $titled ? $this->trans('Fine', [], 'Modules.M4phomeintro.Admin') : $this->trans('Visitors do not see the section', [], 'Modules.M4phomeintro.Admin'),
+                'note' => $titled ? '' : $this->trans('Fill in the title on the Visitors tab', [], 'Modules.M4phomeintro.Admin'),
+            ],
+            [
+                'label' => $this->trans('Product cards', [], 'Modules.M4phomeintro.Admin'), 'value' => (int) $this->setting('M4P_HI_ROWS'),
+                'state' => 'ok', 'state_label' => $info,
+            ],
+            [
+                'label' => $this->trans('Substitutes', [], 'Modules.M4phomeintro.Admin'),
+                'value' => $substitutes > 0 ? $substitutes : $this->trans('Off', [], 'Modules.M4phomeintro.Admin'),
+                'state' => $substitutes > 0 ? 'ok' : 'empty', 'state_label' => $info,
+            ],
+            [
+                'label' => $this->trans('Order cut-off', [], 'Modules.M4phomeintro.Admin'), 'value' => $this->cutoff(),
+                'url' => $this->coreSettingsUrl(), 'state' => 'ok', 'state_label' => $info,
+            ],
         ];
-
-        return $helper->generateForm([
-            ['form' => [
-                'legend' => ['title' => $this->trans('Visitors', [], 'Modules.M4phomeintro.Admin'), 'icon' => 'icon-user'],
-                'description' => $this->trans('Shown to visitors who are not logged in. The title is the main heading of the home page.', [], 'Modules.M4phomeintro.Admin'),
-                'input' => [
-                    $text('M4P_HI_TITLE', $this->trans('Title', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the section is not shown to visitors. {cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
-                    $area('M4P_HI_LEAD', $this->trans('Text under the title', [], 'Modules.M4phomeintro.Admin'), $this->trans('{cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA1_LABEL', $this->trans('First button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Become a customer".', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA1_URL', $this->trans('First button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the registration page.', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA2_LABEL', $this->trans('Second button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Log in".', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA2_URL', $this->trans('Second button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the login page.', [], 'Modules.M4phomeintro.Admin')),
-                ],
-                'submit' => $save,
-            ]],
-            ['form' => [
-                'legend' => ['title' => $this->trans('Visitors – consumer view', [], 'Modules.M4phomeintro.Admin'), 'icon' => 'icon-user'],
-                'description' => $this->trans('Shown instead of the texts above when the shop shows the consumer view (M4P – Shared settings, Sales model). An empty field takes the text above.', [], 'Modules.M4phomeintro.Admin'),
-                'input' => [
-                    $text('M4P_HI_TITLE_B2C', $this->trans('Title', [], 'Modules.M4phomeintro.Admin'), $this->trans('{cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
-                    $area('M4P_HI_LEAD_B2C', $this->trans('Text under the title', [], 'Modules.M4phomeintro.Admin'), $this->trans('{cutoff} becomes the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA1_LABEL_B2C', $this->trans('First button', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA1_URL_B2C', $this->trans('First button address', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA2_LABEL_B2C', $this->trans('Second button', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_CTA2_URL_B2C', $this->trans('Second button address', [], 'Modules.M4phomeintro.Admin')),
-                ],
-                'submit' => $save,
-            ]],
-            ['form' => [
-                'legend' => ['title' => $this->trans('Logged-in customers', [], 'Modules.M4phomeintro.Admin'), 'icon' => 'icon-briefcase'],
-                'description' => $this->trans('Logged-in customers see a greeting, a link to their last order, the account manager and the products of that order, ready to add to the cart again, above the home page content and the slider.', [], 'Modules.M4phomeintro.Admin'),
-                'input' => [
-                    $text('M4P_HI_GREETING', $this->trans('Greeting', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Good morning". {delivery} becomes the delivery day, {cutoff} the order cut-off.', [], 'Modules.M4phomeintro.Admin')),
-                    $area('M4P_HI_LEAD_IN', $this->trans('Text under the greeting', [], 'Modules.M4phomeintro.Admin'), $this->trans('Shown when no price changed and every product of the last order is available; otherwise the text lists those products.', [], 'Modules.M4phomeintro.Admin')),
-                    $switch('M4P_HI_FACTS_SHOW', $this->trans('Show the delivery day and the time left to order', [], 'Modules.M4phomeintro.Admin')),
-                    ['type' => 'html', 'name' => 'M4P_HI_SCHEDULE', 'label' => $this->trans('Order cut-off and delivery days', [], 'Modules.M4phomeintro.Admin'), 'html_content' => $this->scheduleNote()],
-                    $switch('M4P_HI_QUICK_SHOW', $this->trans('Show the quick order button', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_QUICK_LABEL', $this->trans('Quick order button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Quick order".', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_QUICK_URL', $this->trans('Quick order button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the cart page with adding products from a file and by EAN code.', [], 'Modules.M4phomeintro.Admin')),
-                    $switch('M4P_HI_MANAGER_SHOW', $this->trans('Show the account manager', [], 'Modules.M4phomeintro.Admin')),
-                ],
-                'submit' => $save,
-            ]],
-            ['form' => [
-                'legend' => ['title' => $this->trans('Last order list', [], 'Modules.M4phomeintro.Admin'), 'icon' => 'icon-repeat'],
-                'description' => $this->trans('The products of the customer\'s last order as product cards at today\'s prices, with the quantity of that order in the quantity field.', [], 'Modules.M4phomeintro.Admin'),
-                'input' => [
-                    $text('M4P_HI_BOARD_TITLE', $this->trans('Heading', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "As last time".', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_BOARD_ADD', $this->trans('Add to cart button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Adds every available product of the order. Empty: "Add available to the cart".', [], 'Modules.M4phomeintro.Admin')),
-                    [
-                        'type' => 'text', 'name' => 'M4P_HI_ROWS', 'label' => $this->trans('Product cards', [], 'Modules.M4phomeintro.Admin'),
-                        'class' => 'fixed-width-sm', 'desc' => $this->trans('From 1 to 12. The rest of the order is on the order page, linked next to the heading.', [], 'Modules.M4phomeintro.Admin'),
-                    ],
-                    [
-                        'type' => 'select', 'name' => 'M4P_HI_PACK_FEATURE', 'label' => $this->trans('Packaging under the product name', [], 'Modules.M4phomeintro.Admin'),
-                        'options' => ['query' => $features, 'id' => 'id', 'name' => 'name'],
-                        'desc' => $this->trans('The product feature whose value is shown under the name, e.g. "box of 12".', [], 'Modules.M4phomeintro.Admin'),
-                    ],
-                    [
-                        'type' => 'select', 'name' => 'M4P_HI_UNIT_FEATURE', 'label' => $this->trans('Unit under the price', [], 'Modules.M4phomeintro.Admin'),
-                        'options' => ['query' => $features, 'id' => 'id', 'name' => 'name'],
-                        'desc' => $this->trans('The product feature whose value is shown as "per …" under the price.', [], 'Modules.M4phomeintro.Admin'),
-                    ],
-                    [
-                        'type' => 'text', 'name' => 'M4P_HI_SUBST_COUNT', 'label' => $this->trans('Substitutes', [], 'Modules.M4phomeintro.Admin'),
-                        'class' => 'fixed-width-sm', 'desc' => $this->trans('How many products to suggest in place of the ones out of the offer. 0: none.', [], 'Modules.M4phomeintro.Admin'),
-                    ],
-                    [
-                        'type' => 'select', 'name' => 'M4P_HI_SUBST_SOURCE', 'label' => $this->trans('Substitutes come from', [], 'Modules.M4phomeintro.Admin'),
-                        'options' => ['query' => $sources, 'id' => 'id', 'name' => 'name'],
-                    ],
-                ],
-                'submit' => $save,
-            ]],
-            ['form' => [
-                'legend' => ['title' => $this->trans('Customer without orders', [], 'Modules.M4phomeintro.Admin'), 'icon' => 'icon-shopping-cart'],
-                'description' => $this->trans('Shown in place of the last order list until the customer places the first order.', [], 'Modules.M4phomeintro.Admin'),
-                'input' => [
-                    $area('M4P_HI_LEAD_EMPTY', $this->trans('Text under the greeting', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "The account is ready for ordering. The products of the first order will appear here, ready to add again."', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_EMPTY_TITLE', $this->trans('Heading', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "No orders yet".', [], 'Modules.M4phomeintro.Admin')),
-                    $area('M4P_HI_EMPTY_TEXT', $this->trans('Text', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Most customers start from a category or from the search with the product reference."', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_EMPTY_LABEL', $this->trans('Main button', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: "Go to the catalogue".', [], 'Modules.M4phomeintro.Admin')),
-                    $text('M4P_HI_EMPTY_URL', $this->trans('Main button address', [], 'Modules.M4phomeintro.Admin'), $this->trans('Empty: the top category of the shop.', [], 'Modules.M4phomeintro.Admin')),
-                    [
-                        'type' => 'select', 'name' => 'M4P_HI_EMPTY_CATEGORIES[]', 'label' => $this->trans('Category buttons', [], 'Modules.M4phomeintro.Admin'),
-                        'multiple' => true, 'size' => 10, 'class' => 'chosen',
-                        'options' => ['query' => $this->categoryOptions(), 'id' => 'id', 'name' => 'name'],
-                        'desc' => $this->trans('Shown next to the main button, in the order of the menu.', [], 'Modules.M4phomeintro.Admin'),
-                    ],
-                ],
-                'submit' => $save,
-            ]],
-        ]);
     }
 
     /** @return array<int, array{id: int, name: string}> active categories right below the top one, in menu order */
@@ -590,22 +753,28 @@ class M4p_Homeintro extends Module
         return $days ?: array_map('intval', explode(',', self::DEFAULT_DAYS));
     }
 
-    /** Where the cut-off and the delivery days are set, with a link to that page. */
-    private function scheduleNote(): string
+    /** The cut-off and the delivery days in force and where they are set. */
+    private function scheduleSummary(): string
     {
         $summary = $this->trans('Now: orders until %cutoff%, deliveries on %days%.', [
             '%cutoff%' => $this->cutoff(),
             '%days%' => implode(', ', array_intersect_key(M4pHomeintroSchedule::dayNames($this), array_flip($this->days()))),
         ], 'Modules.M4phomeintro.Admin');
-        if (!Module::isEnabled(self::CORE_MODULE) || !Tab::getIdFromClassName('AdminM4pCoreSettings')) {
-            $where = $this->trans('Set in the M4P Core module, which is not enabled in this shop, so the defaults apply.', [], 'Modules.M4phomeintro.Admin');
-
-            return '<p class="form-control-static">' . htmlspecialchars($summary . ' ' . $where, ENT_QUOTES, 'UTF-8') . '</p>';
+        if ($this->coreSettingsUrl() === '') {
+            return $summary . ' ' . $this->trans('Set in the M4P Core module, which is not enabled in this shop, so the defaults apply.', [], 'Modules.M4phomeintro.Admin');
         }
-        $link = $this->context->link->getAdminLink('AdminM4pCoreSettings', true, [], ['section' => 'delivery']);
 
-        return '<p class="form-control-static">' . htmlspecialchars($summary, ENT_QUOTES, 'UTF-8') . ' <a href="' . htmlspecialchars($link, ENT_QUOTES, 'UTF-8') . '">'
-            . htmlspecialchars($this->trans('Change in M4P > Shared settings > Delivery', [], 'Modules.M4phomeintro.Admin'), ENT_QUOTES, 'UTF-8') . '</a></p>';
+        return $summary . ' ' . $this->trans('Change in M4P > Shared settings > Delivery.', [], 'Modules.M4phomeintro.Admin');
+    }
+
+    /** The delivery section of m4p_core's settings, empty without that module. */
+    private function coreSettingsUrl(): string
+    {
+        if (!Module::isEnabled(self::CORE_MODULE) || !Tab::getIdFromClassName('AdminM4pCoreSettings')) {
+            return '';
+        }
+
+        return $this->context->link->getAdminLink('AdminM4pCoreSettings', true, [], ['section' => 'delivery']);
     }
 
     /**
