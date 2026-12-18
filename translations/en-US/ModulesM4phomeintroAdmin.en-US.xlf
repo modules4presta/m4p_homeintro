@@ -10,10 +10,6 @@
         <source>Settings saved.</source>
         <target>Settings saved.</target>
       </trans-unit>
-      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
-        <source>Save</source>
-        <target>Save</target>
-      </trans-unit>
       <trans-unit id="ae5d01b6efa819cc7a7c05a8c57fcc2c">
         <source>Visitors</source>
         <target>Visitors</target>
@@ -82,10 +78,6 @@
         <source>Add to cart button</source>
         <target>Add to cart button</target>
       </trans-unit>
-      <trans-unit id="46d4bd62c4ea7550a868eaef62ebf45d">
-        <source>Change in M4P &gt; Shared settings &gt; Delivery</source>
-        <target>Change in M4P &gt; Shared settings &gt; Delivery</target>
-      </trans-unit>
       <trans-unit id="e048654dc5a6b3bc6df6958793d96b48">
         <source>Choose where the substitutes come from.</source>
         <target>Choose where the substitutes come from.</target>
@@ -126,10 +118,6 @@
         <source>Yes</source>
         <target>Yes</target>
       </trans-unit>
-      <trans-unit id="a7b703ae89f58ecab9ceb74f8b6a52f5">
-        <source>Order cut-off and delivery days</source>
-        <target>Order cut-off and delivery days</target>
-      </trans-unit>
       <trans-unit id="8f90ea45715f09e1be677cf8d22a44c3">
         <source>Now: orders until %cutoff%, deliveries on %days%.</source>
         <target>Now: orders until %cutoff%, deliveries on %days%.</target>
@@ -137,14 +125,6 @@
       <trans-unit id="f8234d80bba26b4522a6f5306e7233e0">
         <source>Packaging under the product name</source>
         <target>Packaging under the product name</target>
-      </trans-unit>
-      <trans-unit id="cc5716be48e466d84aa464052020c928">
-        <source>Products from the main category of the missing product</source>
-        <target>Products from the main category of the missing product</target>
-      </trans-unit>
-      <trans-unit id="9df98c5a5cbd257fe9983a82c5e80d76">
-        <source>Related products of the missing product</source>
-        <target>Related products of the missing product</target>
       </trans-unit>
       <trans-unit id="a98bd7518e6c0bc620e2ac397f376783">
         <source>Quick order button</source>
@@ -193,10 +173,6 @@
       <trans-unit id="2e0dedc63b4c2294c661700b35606a5f">
         <source>{cutoff} becomes the order cut-off.</source>
         <target>{cutoff} becomes the order cut-off.</target>
-      </trans-unit>
-      <trans-unit id="daebd54bc95217fb70432671b8c5c1b4">
-        <source>Visitors – consumer view</source>
-        <target state="final">Visitors – consumer view</target>
       </trans-unit>
       <trans-unit id="12c794f5c4f8483b493baf390eea25cc">
         <source>Shown instead of the texts above when the shop shows the consumer view (M4P – Shared settings, Sales model). An empty field takes the text above.</source>
@@ -281,6 +257,154 @@
       <trans-unit id="f48d1328e12d8ae20b34457eed36f3e5">
         <source>Logged-in customers see a greeting, a link to their last order, the account manager and the products of that order, ready to add to the cart again, above the home page content and the slider.</source>
         <target>Logged-in customers see a greeting, a link to their last order, the account manager and the products of that order, ready to add to the cart again, above the home page content and the slider.</target>
+      </trans-unit>
+      <trans-unit id="1f07afd3bc8c1e38425daf4959fffdf1">
+        <source>Behaviour</source>
+        <target>Behaviour</target>
+      </trans-unit>
+      <trans-unit id="2e44a5afa5ff6afd4479bc765f034763">
+        <source>Changed fields: %count%</source>
+        <target>Changed fields: %count%</target>
+      </trans-unit>
+      <trans-unit id="c112bb3542e98308d12d5ecb10a67abc">
+        <source>Changes</source>
+        <target>Changes</target>
+      </trans-unit>
+      <trans-unit id="b9f5c797ebbf55adccdd8539a65a0241">
+        <source>Disabled</source>
+        <target>Disabled</target>
+      </trans-unit>
+      <trans-unit id="98313f623bb6f464b9a154eca0b99bf3">
+        <source>Discard changes</source>
+        <target>Discard changes</target>
+      </trans-unit>
+      <trans-unit id="5b6cf869265c13af8566f192b4ab3d2a">
+        <source>Documentation</source>
+        <target>Documentation</target>
+      </trans-unit>
+      <trans-unit id="ce2c8aed9c2fa0cfbed56cbda4d8bf07">
+        <source>Empty</source>
+        <target>Empty</target>
+      </trans-unit>
+      <trans-unit id="aaa64ffb7fd7fac45a954fbe05f82a97">
+        <source>Empty languages: %count%</source>
+        <target>Empty languages: %count%</target>
+      </trans-unit>
+      <trans-unit id="00d23a76e43b46dae9ec7aa9dcbebb32">
+        <source>Enabled</source>
+        <target>Enabled</target>
+      </trans-unit>
+      <trans-unit id="b5575ccbb46aebc720b22100e45be3f1">
+        <source>Field language</source>
+        <target>Field language</target>
+      </trans-unit>
+      <trans-unit id="c18403eaa3188813f628bb7c917f03e8">
+        <source>Filled in</source>
+        <target>Filled in</target>
+      </trans-unit>
+      <trans-unit id="5999b8900bb8b90cfa1af137d355ff14">
+        <source>Fine</source>
+        <target>Fine</target>
+      </trans-unit>
+      <trans-unit id="6a26f548831e6a8c26bfbbd9f6ec61e0">
+        <source>Help</source>
+        <target>Help</target>
+      </trans-unit>
+      <trans-unit id="7acdf85c69cc3c5305456a293524386e">
+        <source>Hidden</source>
+        <target>Hidden</target>
+      </trans-unit>
+      <trans-unit id="a82be0f551b8708bc08eb33cd9ded0cf">
+        <source>Information</source>
+        <target>Information</target>
+      </trans-unit>
+      <trans-unit id="47ce62915ed55c7b8da0539e747b84a7">
+        <source>Module state</source>
+        <target>Module state</target>
+      </trans-unit>
+      <trans-unit id="d15305d7a4e34e02489c74a5ef542f36">
+        <source>Off</source>
+        <target>Off</target>
+      </trans-unit>
+      <trans-unit id="943401de4d4fe8fda3379fd52c5dabd1">
+        <source>Order cut-off</source>
+        <target>Order cut-off</target>
+      </trans-unit>
+      <trans-unit id="daa6b483e9f6ca081ec7e0b4a352f9e9">
+        <source>Save changes</source>
+        <target>Save changes</target>
+      </trans-unit>
+      <trans-unit id="eedf6b8bfc83284c3294ec4b38188e8a">
+        <source>Saving…</source>
+        <target>Saving…</target>
+      </trans-unit>
+      <trans-unit id="4c41e0bd957698b58100a5c687d757d9">
+        <source>Select all</source>
+        <target>Select all</target>
+      </trans-unit>
+      <trans-unit id="42ffc0d055dd635b2658500500851838">
+        <source>Selected %checked% of %total%</source>
+        <target>Selected %checked% of %total%</target>
+      </trans-unit>
+      <trans-unit id="f4f70727dc34561dfde1a3c529b6205c">
+        <source>Settings</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="a1921ede72e1b8f5c0a39c77ad1865b4">
+        <source>Shown</source>
+        <target>Shown</target>
+      </trans-unit>
+      <trans-unit id="092671d6fbcfa9171424fcc805c6ac4a">
+        <source>Up to date</source>
+        <target>Up to date</target>
+      </trans-unit>
+      <trans-unit id="83cb5b4f508d836f2b84b9e856a4f487">
+        <source>Version %version% available</source>
+        <target>Version %version% available</target>
+      </trans-unit>
+      <trans-unit id="0d86333ae2b21542e7f43adba70744af">
+        <source>Updates: not checked</source>
+        <target>Updates: not checked</target>
+      </trans-unit>
+      <trans-unit id="2bf3b4fd8f9dc871e9dd5b516b2dda7b">
+        <source>A heading for visitors and, for logged-in customers, their last order to repeat, at the top of the home page.</source>
+        <target>A heading for visitors and, for logged-in customers, their last order to repeat, at the top of the home page.</target>
+      </trans-unit>
+      <trans-unit id="6a70c815ddb7f0d4735ec4a9aa7fa929">
+        <source>Change in M4P &gt; Shared settings &gt; Delivery.</source>
+        <target>Change in M4P &gt; Shared settings &gt; Delivery.</target>
+      </trans-unit>
+      <trans-unit id="ff3e3656581bbe4c1532fdbe9ac63d19">
+        <source>Consumer view</source>
+        <target>Consumer view</target>
+      </trans-unit>
+      <trans-unit id="44ce985dedc659ddb80b4398ee1d4d56">
+        <source>Fill in the title on the Visitors tab</source>
+        <target>Fill in the title on the Visitors tab</target>
+      </trans-unit>
+      <trans-unit id="874a004fb82c58f22c32ed979e557cca">
+        <source>Heading for visitors</source>
+        <target>Heading for visitors</target>
+      </trans-unit>
+      <trans-unit id="c3713936316b353348cded90bc0d96a8">
+        <source>Visitors do not see the section</source>
+        <target>Visitors do not see the section</target>
+      </trans-unit>
+      <trans-unit id="1dd4710b06233418936d1f982095e75b">
+        <source>What a logged-in customer sees next to the greeting.</source>
+        <target>What a logged-in customer sees next to the greeting.</target>
+      </trans-unit>
+      <trans-unit id="f36121080d3014a6a97a21256d1eb7f2">
+        <source>The same main category</source>
+        <target>The same main category</target>
+      </trans-unit>
+      <trans-unit id="38070661d5ad384d9c7d21895dc4e784">
+        <source>Related products</source>
+        <target>Related products</target>
+      </trans-unit>
+      <trans-unit id="fd60ae1d6a8bd8bde14667fee066e49e">
+        <source>Where to look for products in place of a missing one.</source>
+        <target>Where to look for products in place of a missing one.</target>
       </trans-unit>
     </body>
   </file>
